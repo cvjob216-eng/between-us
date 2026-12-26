@@ -99,9 +99,11 @@ export default function ComposePage() {
       relationship?.partner?.nickname ||
       relationship?.partner?.displayName ||
       "";
-    setRecipientLabel(partnerDefault);
-    setFontFamily(user.defaultFont || "amiri");
-    setFontSize(user.defaultFontSize || 20);
+    queueMicrotask(() => {
+      setRecipientLabel(partnerDefault);
+      setFontFamily(user.defaultFont || "amiri");
+      setFontSize(user.defaultFontSize || 20);
+    });
 
     fetch("/api/drafts", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : { workingDraft: null }))
@@ -243,8 +245,9 @@ export default function ComposePage() {
   ]);
 
   useEffect(() => {
-    triggerAutoSave();
+    const timer = setTimeout(triggerAutoSave, 0);
     return () => {
+      clearTimeout(timer);
       if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
     };
   }, [triggerAutoSave]);
@@ -990,12 +993,17 @@ export default function ComposePage() {
                       type="button"
                       aria-pressed={selected}
                       onClick={() => setStampDesign(st.id)}
-                      className={`parchment-card rounded-xl p-4 flex flex-col items-center gap-3 border-2 cursor-pointer transition-all ${
+                      className={`relative parchment-card rounded-xl p-4 flex flex-col items-center gap-3 border-2 cursor-pointer transition-all ${
                         selected
                           ? "border-[#783B43] shadow-md -translate-y-0.5"
                           : "border-transparent hover:border-[#795C43]/35"
                       }`}
                     >
+                      {selected && (
+                        <span className="absolute right-2 top-2 flex h-5 w-5 items-center justify-center rounded-full bg-[#783B43] text-[#F3E8D2]">
+                          <Check className="h-3 w-3" />
+                        </span>
+                      )}
                       <StampSvg stampId={st.id} width={68} />
                       <span className="text-xs sm:text-sm font-semibold text-[#35271F] text-center">
                         {label}
@@ -1036,12 +1044,17 @@ export default function ComposePage() {
                       type="button"
                       aria-pressed={selected}
                       onClick={() => setWaxSealDesign(ws.id)}
-                      className={`parchment-card rounded-xl p-4 flex flex-col items-center gap-3 border-2 cursor-pointer transition-all ${
+                      className={`relative parchment-card rounded-xl p-4 flex flex-col items-center gap-3 border-2 cursor-pointer transition-all ${
                         selected
                           ? "border-[#783B43] shadow-md -translate-y-0.5"
                           : "border-transparent hover:border-[#795C43]/35"
                       }`}
                     >
+                      {selected && (
+                        <span className="absolute right-2 top-2 flex h-5 w-5 items-center justify-center rounded-full bg-[#783B43] text-[#F3E8D2]">
+                          <Check className="h-3 w-3" />
+                        </span>
+                      )}
                       <WaxSealSvg sealId={ws.id} size={64} />
                       <span className="text-xs sm:text-sm font-semibold text-[#35271F] text-center">
                         {label}
