@@ -206,6 +206,11 @@ export interface TranslationDict {
     backToInbox: string;
     handwrittenAttachment: string;
     lockedMessage: string;
+    downloadRealLetter: string;
+    pdfPrintHint: string;
+    envelopeDieline: string;
+    pdfCutLine: string;
+    pdfFoldLine: string;
   };
   archive: {
     title: string;
@@ -471,6 +476,11 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDict> = {
       backToInbox: "العودة إلى البريد الوارد",
       handwrittenAttachment: "ورقة مكتوبة بخط اليد",
       lockedMessage: "هذه الرسالة لا تزال في الطريق؛ يحفظها الخادم مغلقةً حتى يحين موعد وصولها.",
+      downloadRealLetter: "تنزيل كرسالة حقيقية (PDF)",
+      pdfPrintHint: "اختر «حفظ بتنسيق PDF» وفعّل طباعة الخلفيات. الصفحة الأولى قالب الظرف على ورق A4.",
+      envelopeDieline: "قالب الظرف للطباعة والقص",
+      pdfCutLine: "خط القص",
+      pdfFoldLine: "خط الطي",
     },
     archive: {
       title: "أرشيف الذكريات",
@@ -734,6 +744,11 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDict> = {
       backToInbox: "Return to Inbox",
       handwrittenAttachment: "Handwritten Sheet",
       lockedMessage: "This letter is still in transit. The server keeps it sealed until its arrival time.",
+      downloadRealLetter: "Download as a Real Letter (PDF)",
+      pdfPrintHint: "Choose “Save as PDF” and enable background graphics. Page one is the envelope template on A4.",
+      envelopeDieline: "Printable envelope dieline",
+      pdfCutLine: "CUT",
+      pdfFoldLine: "FOLD",
     },
     archive: {
       title: "Memory Archive",
@@ -997,6 +1012,11 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDict> = {
       backToInbox: "Retour à la boîte reçue",
       handwrittenAttachment: "Feuille manuscrite",
       lockedMessage: "Cette lettre est encore en route ; le serveur la garde scellée jusqu'à son heure.",
+      downloadRealLetter: "Télécharger comme une vraie lettre (PDF)",
+      pdfPrintHint: "Choisissez « Enregistrer au format PDF » et activez les arrière-plans. La première page est le gabarit d’enveloppe A4.",
+      envelopeDieline: "Gabarit d’enveloppe à imprimer",
+      pdfCutLine: "DÉCOUPER",
+      pdfFoldLine: "PLIER",
     },
     archive: {
       title: "Archives des Souvenirs",

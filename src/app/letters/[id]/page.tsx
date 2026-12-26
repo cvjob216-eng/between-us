@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Heart, Lock, ArrowRight, ArrowLeft, Sparkles } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { DeskHeader } from "@/components/DeskHeader";
+import { LetterPdfExport } from "@/components/LetterPdfExport";
 import { EnvelopeVisual, PaperSheet } from "@/components/StationeryArt";
 import { getFontById } from "@/lib/catalog";
 import { formatDateTime } from "@/lib/i18n";
@@ -169,6 +170,15 @@ export default function LetterOpeningPage() {
             </button>
           )}
         </div>
+
+        {letter && stage === "open" && !letter.isLocked && (
+          <LetterPdfExport
+            letter={letter}
+            lang={lang}
+            t={t}
+            fontFamily={fontObj.cssFamily}
+          />
+        )}
 
         {fetching ? (
           <div className="py-16 text-center text-sm text-[#795C43]">...</div>
