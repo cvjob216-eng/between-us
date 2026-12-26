@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { DeskHeader } from "@/components/DeskHeader";
+import { DesignCategoryFilter } from "@/components/DesignCategoryFilter";
 import {
   EnvelopeVisual,
   PaperSheet,
@@ -53,6 +54,10 @@ export default function ComposePage() {
   const [envelopeDesign, setEnvelopeDesign] = useState("classic_ivory");
   const [stampDesign, setStampDesign] = useState("pressed_rose");
   const [waxSealDesign, setWaxSealDesign] = useState("burgundy_heart");
+  const [paperCategory, setPaperCategory] = useState("all");
+  const [envelopeCategory, setEnvelopeCategory] = useState("all");
+  const [stampCategory, setStampCategory] = useState("all");
+  const [waxSealCategory, setWaxSealCategory] = useState("all");
   const [recipientLabel, setRecipientLabel] = useState("");
   const [symbolicAddress, setSymbolicAddress] = useState("");
   const [envelopeNote, setEnvelopeNote] = useState("");
@@ -132,6 +137,9 @@ export default function ComposePage() {
                 setContent(local.content || "");
                 setHandwritingImage(local.handwritingImage || null);
                 if (local.paperDesign) setPaperDesign(local.paperDesign);
+                if (local.envelopeDesign) setEnvelopeDesign(local.envelopeDesign);
+                if (local.stampDesign) setStampDesign(local.stampDesign);
+                if (local.waxSealDesign) setWaxSealDesign(local.waxSealDesign);
                 if (local.fontFamily) setFontFamily(local.fontFamily);
                 restored = true;
               }
@@ -338,6 +346,52 @@ export default function ComposePage() {
     { id: "delivery", label: t.compose.stepDelivery },
   ];
   const currentStepIdx = stepsOrder.findIndex((s) => s.id === step);
+  const categoryOptions = (
+    categories: Array<string | undefined>
+  ): Array<{ id: string; label: string }> => [
+    { id: "all", label: t.compose.designCategories.all },
+    ...Array.from(new Set(categories.filter((value): value is string => Boolean(value)))).map(
+      (id) => ({
+        id,
+        label:
+          t.compose.designCategories[
+            id as keyof typeof t.compose.designCategories
+          ],
+      })
+    ),
+  ];
+  const paperFilters = categoryOptions(
+    PAPER_OPTIONS.map((paper) => paper.category ?? "classic")
+  );
+  const envelopeFilters = categoryOptions(
+    ENVELOPE_OPTIONS.map((envelope) => envelope.category ?? "classic")
+  );
+  const stampFilters = categoryOptions(
+    STAMP_OPTIONS.map((stamp) => stamp.category)
+  );
+  const sealFilters = categoryOptions(
+    WAX_SEAL_OPTIONS.map((seal) => seal.category ?? "classical")
+  );
+  const selectedPaper = PAPER_OPTIONS.find((paper) => paper.id === paperDesign);
+  const selectedEnvelope = ENVELOPE_OPTIONS.find(
+    (envelope) => envelope.id === envelopeDesign
+  );
+  const selectedStamp = STAMP_OPTIONS.find((stamp) => stamp.id === stampDesign);
+  const selectedSeal = WAX_SEAL_OPTIONS.find(
+    (seal) => seal.id === waxSealDesign
+  );
+  const localizedDesignName = (design?: {
+    nameAr: string;
+    nameEn: string;
+    nameFr: string;
+  }) =>
+    design
+      ? lang === "ar"
+        ? design.nameAr
+        : lang === "fr"
+          ? design.nameFr
+          : design.nameEn
+      : "";
 
   const fontGroups = [
     {
@@ -495,8 +549,19 @@ export default function ComposePage() {
             <h2 className="text-xl font-bold text-[#35271F]">
               {t.compose.paperTitle}
             </h2>
+            <DesignCategoryFilter
+              categories={paperFilters}
+              value={paperCategory}
+              onChange={setPaperCategory}
+              ariaLabel={t.compose.paperTitle}
+              selectedLabel={`${t.compose.selectedDesignLabel} ${localizedDesignName(selectedPaper)}`}
+            />
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {PAPER_OPTIONS.map((p) => {
+              {PAPER_OPTIONS.filter(
+                (paper) =>
+                  paperCategory === "all" ||
+                  (paper.category ?? "classic") === paperCategory
+              ).map((p) => {
                 const selected = p.id === paperDesign;
                 const label =
                   lang === "ar" ? p.nameAr : lang === "fr" ? p.nameFr : p.nameEn;
@@ -504,6 +569,7 @@ export default function ComposePage() {
                   <button
                     key={p.id}
                     type="button"
+                    aria-pressed={selected}
                     onClick={() => {
                       playPaperRustle(Boolean(user.soundEnabled));
                       setPaperDesign(p.id);
@@ -792,8 +858,19 @@ export default function ComposePage() {
               <h2 className="text-xl font-bold text-[#35271F]">
                 {t.compose.envelopeTitle}
               </h2>
+              <DesignCategoryFilter
+                categories={envelopeFilters}
+                value={envelopeCategory}
+                onChange={setEnvelopeCategory}
+                ariaLabel={t.compose.envelopeTitle}
+                selectedLabel={`${t.compose.selectedDesignLabel} ${localizedDesignName(selectedEnvelope)}`}
+              />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {ENVELOPE_OPTIONS.map((env) => {
+                {ENVELOPE_OPTIONS.filter(
+                  (envelope) =>
+                    envelopeCategory === "all" ||
+                    (envelope.category ?? "classic") === envelopeCategory
+                ).map((env) => {
                   const selected = env.id === envelopeDesign;
                   const label =
                     lang === "ar"
@@ -805,6 +882,7 @@ export default function ComposePage() {
                     <button
                       key={env.id}
                       type="button"
+                      aria-pressed={selected}
                       onClick={() => setEnvelopeDesign(env.id)}
                       className={`text-start rounded-xl p-3 border-2 cursor-pointer transition-all ${
                         selected
@@ -887,8 +965,18 @@ export default function ComposePage() {
               <h2 className="text-xl font-bold text-[#35271F]">
                 {t.compose.stampTitle}
               </h2>
+              <DesignCategoryFilter
+                categories={stampFilters}
+                value={stampCategory}
+                onChange={setStampCategory}
+                ariaLabel={t.compose.stampTitle}
+                selectedLabel={`${t.compose.selectedDesignLabel} ${localizedDesignName(selectedStamp)}`}
+              />
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                {STAMP_OPTIONS.map((st) => {
+                {STAMP_OPTIONS.filter(
+                  (stamp) =>
+                    stampCategory === "all" || stamp.category === stampCategory
+                ).map((st) => {
                   const selected = st.id === stampDesign;
                   const label =
                     lang === "ar"
@@ -900,6 +988,7 @@ export default function ComposePage() {
                     <button
                       key={st.id}
                       type="button"
+                      aria-pressed={selected}
                       onClick={() => setStampDesign(st.id)}
                       className={`parchment-card rounded-xl p-4 flex flex-col items-center gap-3 border-2 cursor-pointer transition-all ${
                         selected
@@ -921,8 +1010,19 @@ export default function ComposePage() {
               <h2 className="text-xl font-bold text-[#35271F]">
                 {t.compose.waxSealTitle}
               </h2>
+              <DesignCategoryFilter
+                categories={sealFilters}
+                value={waxSealCategory}
+                onChange={setWaxSealCategory}
+                ariaLabel={t.compose.waxSealTitle}
+                selectedLabel={`${t.compose.selectedDesignLabel} ${localizedDesignName(selectedSeal)}`}
+              />
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                {WAX_SEAL_OPTIONS.map((ws) => {
+                {WAX_SEAL_OPTIONS.filter(
+                  (seal) =>
+                    waxSealCategory === "all" ||
+                    (seal.category ?? "classical") === waxSealCategory
+                ).map((ws) => {
                   const selected = ws.id === waxSealDesign;
                   const label =
                     lang === "ar"
@@ -934,6 +1034,7 @@ export default function ComposePage() {
                     <button
                       key={ws.id}
                       type="button"
+                      aria-pressed={selected}
                       onClick={() => setWaxSealDesign(ws.id)}
                       className={`parchment-card rounded-xl p-4 flex flex-col items-center gap-3 border-2 cursor-pointer transition-all ${
                         selected

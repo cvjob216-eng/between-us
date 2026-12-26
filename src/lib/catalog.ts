@@ -213,7 +213,23 @@ export interface PaperOption {
   bgHex: string;
   borderHex: string;
   accentHex: string;
-  pattern: "ivory" | "aged" | "white" | "framed" | "floral" | "postal" | "plain";
+  category?: "classic" | "romantic" | "botanical" | "victorian" | "minimal";
+  pattern:
+    | "ivory"
+    | "aged"
+    | "white"
+    | "framed"
+    | "floral"
+    | "postal"
+    | "plain"
+    | "cream"
+    | "botanical"
+    | "victorian"
+    | "rose"
+    | "correspondence"
+    | "blue"
+    | "damask"
+    | "linen";
 }
 
 export const PAPER_OPTIONS: PaperOption[] = [
@@ -287,6 +303,116 @@ export const PAPER_OPTIONS: PaperOption[] = [
     accentHex: "#35271F",
     pattern: "plain",
   },
+  {
+    id: "antique_deckle",
+    nameAr: "رقّ مخطوطات عتيق",
+    nameEn: "Antique Manuscript Parchment",
+    nameFr: "Parchemin de Manuscrit Ancien",
+    bgHex: "#E8D5B3",
+    borderHex: "#B99A70",
+    accentHex: "#68482F",
+    category: "classic",
+    pattern: "aged",
+  },
+  {
+    id: "warm_cream_linen",
+    nameAr: "كتان كريمي دافئ",
+    nameEn: "Warm Cream Linen",
+    nameFr: "Lin Crème Chaleureux",
+    bgHex: "#FBF2DF",
+    borderHex: "#D9C7A4",
+    accentHex: "#80664A",
+    category: "classic",
+    pattern: "cream",
+  },
+  {
+    id: "rose_garden_letter",
+    nameAr: "حديقة ورد مرسومة",
+    nameEn: "Rose Garden Correspondence",
+    nameFr: "Correspondance du Jardin de Roses",
+    bgHex: "#FBF0EB",
+    borderHex: "#D9B6AF",
+    accentHex: "#874D55",
+    category: "romantic",
+    pattern: "rose",
+  },
+  {
+    id: "olive_herbarium",
+    nameAr: "معشبة الزيتون",
+    nameEn: "Olive Herbarium",
+    nameFr: "Herbier d'Olivier",
+    bgHex: "#F1F0E3",
+    borderHex: "#BCC3A5",
+    accentHex: "#58664A",
+    category: "botanical",
+    pattern: "botanical",
+  },
+  {
+    id: "victorian_damask",
+    nameAr: "داماسك فيكتوري",
+    nameEn: "Victorian Damask",
+    nameFr: "Damas Victorien",
+    bgHex: "#F4EBDD",
+    borderHex: "#B79A70",
+    accentHex: "#783B43",
+    category: "victorian",
+    pattern: "victorian",
+  },
+  {
+    id: "blush_rosewater",
+    nameAr: "ماء ورد وردي هادئ",
+    nameEn: "Soft Rosewater Blush",
+    nameFr: "Rose Poudré Délicat",
+    bgHex: "#F7E8E8",
+    borderHex: "#D7B4B7",
+    accentHex: "#8D5961",
+    category: "romantic",
+    pattern: "rose",
+  },
+  {
+    id: "classic_correspondence",
+    nameAr: "ورق مراسلات كلاسيكي",
+    nameEn: "Classic Correspondence",
+    nameFr: "Papier à Correspondance Classique",
+    bgHex: "#F8F2E6",
+    borderHex: "#CFC1A9",
+    accentHex: "#705A43",
+    category: "classic",
+    pattern: "correspondence",
+  },
+  {
+    id: "midnight_blue_letter",
+    nameAr: "ليالي الحبر الأزرق",
+    nameEn: "Midnight Blue Correspondence",
+    nameFr: "Correspondance Bleu Nuit",
+    bgHex: "#F0F2F5",
+    borderHex: "#AAB8C9",
+    accentHex: "#354A62",
+    category: "classic",
+    pattern: "blue",
+  },
+  {
+    id: "gilded_florentine",
+    nameAr: "زخارف فلورنسية مذهبة",
+    nameEn: "Gilded Florentine Flourish",
+    nameFr: "Ornements Florentins Dorés",
+    bgHex: "#F8F0DE",
+    borderHex: "#C6A86E",
+    accentHex: "#75562D",
+    category: "victorian",
+    pattern: "damask",
+  },
+  {
+    id: "ivory_cotton_deckle",
+    nameAr: "قطن عاجي بحواف ناعمة",
+    nameEn: "Ivory Cotton Deckle",
+    nameFr: "Coton Ivoire à Bords Frangés",
+    bgHex: "#FCF8EE",
+    borderHex: "#E1D8C5",
+    accentHex: "#806B4F",
+    category: "minimal",
+    pattern: "linen",
+  },
 ];
 
 export interface EnvelopeOption {
@@ -298,7 +424,31 @@ export interface EnvelopeOption {
   flapHex: string;
   innerHex: string;
   trimHex: string;
-  style: "ivory" | "beige" | "rose" | "white" | "floral" | "airmail";
+  category?: "classic" | "romantic" | "botanical" | "victorian" | "modern";
+  ornament?:
+    | "cameo"
+    | "laurel"
+    | "gothic"
+    | "damask"
+    | "ribbon"
+    | "fleuron"
+    | "night-sky"
+    | "herbarium";
+  style:
+    | "ivory"
+    | "beige"
+    | "rose"
+    | "white"
+    | "floral"
+    | "airmail"
+    | "parchment"
+    | "burgundy"
+    | "olive"
+    | "midnight"
+    | "cream"
+    | "victorian"
+    | "blush"
+    | "botanical";
 }
 
 export const ENVELOPE_OPTIONS: EnvelopeOption[] = [
@@ -368,6 +518,110 @@ export const ENVELOPE_OPTIONS: EnvelopeOption[] = [
     trimHex: "#783B43",
     style: "airmail",
   },
+  {
+    id: "aged_parchment",
+    nameAr: "رقّ عتيق مختوم بالشمع",
+    nameEn: "Aged Parchment Folio",
+    nameFr: "Parchemin Ancien",
+    paperHex: "#E9D8B8",
+    flapHex: "#DCC49A",
+    innerHex: "#CBB187",
+    trimHex: "#806243",
+    style: "parchment",
+    category: "classic",
+    ornament: "fleuron",
+  },
+  {
+    id: "burgundy_nocturne",
+    nameAr: "ليلة عنابية رومانسية",
+    nameEn: "Burgundy Nocturne",
+    nameFr: "Nocturne Bordeaux",
+    paperHex: "#E8D4D2",
+    flapHex: "#D8B8B6",
+    innerHex: "#C59A9E",
+    trimHex: "#783B43",
+    style: "burgundy",
+    category: "romantic",
+    ornament: "cameo",
+  },
+  {
+    id: "olive_herbarium",
+    nameAr: "معشبة الزيتون",
+    nameEn: "Olive Herbarium",
+    nameFr: "Herbier d'Olivier",
+    paperHex: "#E6E8D9",
+    flapHex: "#D3D8C2",
+    innerHex: "#BCC5A8",
+    trimHex: "#536448",
+    style: "olive",
+    category: "botanical",
+    ornament: "herbarium",
+  },
+  {
+    id: "midnight_blue_velvet",
+    nameAr: "مخمل أزرق منتصف الليل",
+    nameEn: "Midnight Blue Velvet",
+    nameFr: "Velours Bleu Nuit",
+    paperHex: "#DDE3EA",
+    flapHex: "#C4CFDC",
+    innerHex: "#AAB9CC",
+    trimHex: "#344962",
+    style: "midnight",
+    category: "classic",
+    ornament: "night-sky",
+  },
+  {
+    id: "warm_cream_parlour",
+    nameAr: "صالون كريمي دافئ",
+    nameEn: "Warm Cream Parlour",
+    nameFr: "Salon Crème Chaleureux",
+    paperHex: "#F7EEDC",
+    flapHex: "#E9DCC3",
+    innerHex: "#D8C7A7",
+    trimHex: "#A38A63",
+    style: "cream",
+    category: "classic",
+    ornament: "laurel",
+  },
+  {
+    id: "victorian_gothic",
+    nameAr: "قوس فيكتوري مزخرف",
+    nameEn: "Victorian Gothic Arch",
+    nameFr: "Arche Gothique Victorienne",
+    paperHex: "#E9D9C8",
+    flapHex: "#D9C4AD",
+    innerHex: "#C5AA91",
+    trimHex: "#6C4B48",
+    style: "victorian",
+    category: "victorian",
+    ornament: "gothic",
+  },
+  {
+    id: "dusty_rose_ribbon",
+    nameAr: "شريط وردي مغبر",
+    nameEn: "Dusty Rose Ribbon",
+    nameFr: "Ruban Rose Poudré",
+    paperHex: "#F0DEDC",
+    flapHex: "#E3C9C7",
+    innerHex: "#D2B0AF",
+    trimHex: "#93656B",
+    style: "blush",
+    category: "romantic",
+    ornament: "ribbon",
+  },
+  {
+    id: "floral_romance",
+    nameAr: "رسائل من حديقة الورد",
+    nameEn: "Letters from the Rose Garden",
+    nameFr: "Lettres du Jardin de Roses",
+    paperHex: "#F4E8DF",
+    flapHex: "#E8D6CC",
+    innerHex: "#D8BDB2",
+    trimHex: "#8A5358",
+    style: "botanical",
+    category: "botanical",
+    ornament: "damask",
+  },
 ];
 
 export interface StampOption {
@@ -375,11 +629,44 @@ export interface StampOption {
   nameAr: string;
   nameEn: string;
   nameFr: string;
-  category: "floral" | "heart" | "antique" | "city" | "romantic" | "occasion";
+  category:
+    | "romantic"
+    | "occasion"
+    | "botanical"
+    | "postal"
+    | "classical";
   bgHex: string;
   inkHex: string;
   postmarkText: string;
-  motif: "rose" | "heart" | "quill" | "paris" | "cairo" | "moon" | "anniversary" | "dove";
+  motif:
+    | "rose"
+    | "heart"
+    | "quill"
+    | "paris"
+    | "cairo"
+    | "moon"
+    | "anniversary"
+    | "dove"
+    | "rose-bouquet"
+    | "forget-me-not"
+    | "olive-branch"
+    | "fern"
+    | "ivy"
+    | "post-horn"
+    | "postbox"
+    | "penny-black"
+    | "victorian-cameo"
+    | "fleur-de-lis"
+    | "ornate-key"
+    | "constellation"
+    | "wedding-doves"
+    | "birthday-cake"
+    | "love-letter"
+    | "lily"
+    | "poppy"
+    | "butterfly"
+    | "monogram"
+    | "pocket-watch";
 }
 
 export const STAMP_OPTIONS: StampOption[] = [
@@ -388,7 +675,7 @@ export const STAMP_OPTIONS: StampOption[] = [
     nameAr: "طابع الوردة المجففة",
     nameEn: "Pressed Damask Rose",
     nameFr: "Rose Séchée",
-    category: "floral",
+    category: "botanical",
     bgHex: "#F4E5DF",
     inkHex: "#783B43",
     postmarkText: "1894 • FLORA",
@@ -399,7 +686,7 @@ export const STAMP_OPTIONS: StampOption[] = [
     nameAr: "طابع نبض القلب",
     nameEn: "Crimson Heart Post",
     nameFr: "Cœur Pourpre",
-    category: "heart",
+    category: "romantic",
     bgHex: "#F5E4E4",
     inkHex: "#8C2D38",
     postmarkText: "POSTE D'AMOUR",
@@ -410,7 +697,7 @@ export const STAMP_OPTIONS: StampOption[] = [
     nameAr: "طابع الريشة والحبر",
     nameEn: "Antique Quill 1889",
     nameFr: "Plume Ancienne",
-    category: "antique",
+    category: "classical",
     bgHex: "#EDE1CA",
     inkHex: "#5B4331",
     postmarkText: "VIA PAR AVION",
@@ -421,7 +708,7 @@ export const STAMP_OPTIONS: StampOption[] = [
     nameAr: "طابع ليالي باريس",
     nameEn: "Paris Soir Stamp",
     nameFr: "Paris au Crépuscule",
-    category: "city",
+    category: "postal",
     bgHex: "#EAE4DA",
     inkHex: "#3C4659",
     postmarkText: "PARIS • 1920",
@@ -432,7 +719,7 @@ export const STAMP_OPTIONS: StampOption[] = [
     nameAr: "طابع القاهرة القديم",
     nameEn: "Old Cairo Post",
     nameFr: "Le Caire d'Antan",
-    category: "city",
+    category: "postal",
     bgHex: "#EFE2C4",
     inkHex: "#795C43",
     postmarkText: "CAIRO • 1912",
@@ -471,6 +758,226 @@ export const STAMP_OPTIONS: StampOption[] = [
     postmarkText: "PAR VOL",
     motif: "dove",
   },
+  {
+    id: "damask_bouquet",
+    nameAr: "باقة ورد دمشقية",
+    nameEn: "Damask Rose Bouquet",
+    nameFr: "Bouquet de Roses de Damas",
+    category: "romantic",
+    bgHex: "#F1DDD8",
+    inkHex: "#783B43",
+    postmarkText: "ROSE • 1896",
+    motif: "rose-bouquet",
+  },
+  {
+    id: "forget_me_not",
+    nameAr: "زهور لا تنسى",
+    nameEn: "Forget-Me-Not Posy",
+    nameFr: "Bouquet de Myosotis",
+    category: "botanical",
+    bgHex: "#E3EAF0",
+    inkHex: "#465A73",
+    postmarkText: "FLORA • 1901",
+    motif: "forget-me-not",
+  },
+  {
+    id: "olive_laurel",
+    nameAr: "غصن زيتون بريدي",
+    nameEn: "Olive Laurel Branch",
+    nameFr: "Branche d'Olivier",
+    category: "botanical",
+    bgHex: "#E7E9D9",
+    inkHex: "#536448",
+    postmarkText: "HERBARIUM",
+    motif: "olive-branch",
+  },
+  {
+    id: "fern_herbarium",
+    nameAr: "ريشة سرخس",
+    nameEn: "Fern Herbarium",
+    nameFr: "Herbier de Fougère",
+    category: "botanical",
+    bgHex: "#E1E9DF",
+    inkHex: "#405C4D",
+    postmarkText: "BOTANICAL",
+    motif: "fern",
+  },
+  {
+    id: "ivy_parlour",
+    nameAr: "لبلاب الصالون",
+    nameEn: "Victorian Parlour Ivy",
+    nameFr: "Lierre du Salon Victorien",
+    category: "botanical",
+    bgHex: "#EFEBDD",
+    inkHex: "#536044",
+    postmarkText: "GARDEN • 1888",
+    motif: "ivy",
+  },
+  {
+    id: "royal_post_horn",
+    nameAr: "بوق البريد الملكي",
+    nameEn: "Royal Post Horn",
+    nameFr: "Cor Postal Royal",
+    category: "postal",
+    bgHex: "#E8D8B8",
+    inkHex: "#72552F",
+    postmarkText: "POST • 1872",
+    motif: "post-horn",
+  },
+  {
+    id: "old_postbox",
+    nameAr: "صندوق البريد القديم",
+    nameEn: "Old Town Postbox",
+    nameFr: "Boîte aux Lettres d'Antan",
+    category: "postal",
+    bgHex: "#EADDD0",
+    inkHex: "#783B43",
+    postmarkText: "DELIVERED",
+    motif: "postbox",
+  },
+  {
+    id: "victorian_penny",
+    nameAr: "بنس فيكتوري أسود",
+    nameEn: "Victorian Penny Black",
+    nameFr: "Penny Black Victorien",
+    category: "classical",
+    bgHex: "#E9E2D6",
+    inkHex: "#33312F",
+    postmarkText: "ONE PENNY",
+    motif: "penny-black",
+  },
+  {
+    id: "cameo_queen",
+    nameAr: "صورة كاميو ملكية",
+    nameEn: "Royal Cameo Portrait",
+    nameFr: "Portrait Royal en Camée",
+    category: "classical",
+    bgHex: "#E8DFD0",
+    inkHex: "#614D3F",
+    postmarkText: "VICTORIA • 1890",
+    motif: "victorian-cameo",
+  },
+  {
+    id: "fleur_de_lis",
+    nameAr: "زنبقة فلور دي لي",
+    nameEn: "Fleur-de-Lis Seal",
+    nameFr: "Fleur de Lys",
+    category: "classical",
+    bgHex: "#E9E5D9",
+    inkHex: "#586248",
+    postmarkText: "LYS • 1904",
+    motif: "fleur-de-lis",
+  },
+  {
+    id: "brass_key",
+    nameAr: "مفتاح صندوق الرسائل",
+    nameEn: "Keepsake Letter Key",
+    nameFr: "Clé des Lettres Gardées",
+    category: "romantic",
+    bgHex: "#EEE4D1",
+    inkHex: "#826333",
+    postmarkText: "PRIVATE POST",
+    motif: "ornate-key",
+  },
+  {
+    id: "star_chart",
+    nameAr: "خريطة نجوم المساء",
+    nameEn: "Evening Star Chart",
+    nameFr: "Carte des Étoiles du Soir",
+    category: "romantic",
+    bgHex: "#DFE4EA",
+    inkHex: "#40536B",
+    postmarkText: "NIGHT MAIL",
+    motif: "constellation",
+  },
+  {
+    id: "wedding_doves",
+    nameAr: "حمام زفاف متعانق",
+    nameEn: "Wedding Doves",
+    nameFr: "Colombes de Mariage",
+    category: "occasion",
+    bgHex: "#F3E8DD",
+    inkHex: "#8B6258",
+    postmarkText: "HAPPILY • 1900",
+    motif: "wedding-doves",
+  },
+  {
+    id: "birthday_cake",
+    nameAr: "كعكة عيد الميلاد",
+    nameEn: "Birthday Cake & Candles",
+    nameFr: "Gâteau d'Anniversaire",
+    category: "occasion",
+    bgHex: "#F2E1D9",
+    inkHex: "#8B4F53",
+    postmarkText: "A HAPPY DAY",
+    motif: "birthday-cake",
+  },
+  {
+    id: "sealed_love_letter",
+    nameAr: "رسالة حب مختومة",
+    nameEn: "Sealed Love Letter",
+    nameFr: "Lettre d'Amour Scellée",
+    category: "romantic",
+    bgHex: "#F3E3E0",
+    inkHex: "#813F49",
+    postmarkText: "SEALED WITH LOVE",
+    motif: "love-letter",
+  },
+  {
+    id: "white_lily",
+    nameAr: "زنبقة بيضاء",
+    nameEn: "White Madonna Lily",
+    nameFr: "Lys Blanc",
+    category: "botanical",
+    bgHex: "#EEEDE4",
+    inkHex: "#59664D",
+    postmarkText: "FLORES • 1898",
+    motif: "lily",
+  },
+  {
+    id: "scarlet_poppy",
+    nameAr: "خشخاش قرمزي",
+    nameEn: "Scarlet Poppy Study",
+    nameFr: "Étude de Coquelicot",
+    category: "botanical",
+    bgHex: "#F1E0D4",
+    inkHex: "#8D4A3D",
+    postmarkText: "FIELD NOTES",
+    motif: "poppy",
+  },
+  {
+    id: "garden_butterfly",
+    nameAr: "فراشة الحديقة",
+    nameEn: "Garden Butterfly",
+    nameFr: "Papillon du Jardin",
+    category: "botanical",
+    bgHex: "#E8E5ED",
+    inkHex: "#655574",
+    postmarkText: "WINGS • 1903",
+    motif: "butterfly",
+  },
+  {
+    id: "monogram_correspondence",
+    nameAr: "حرف المراسلات الملكية",
+    nameEn: "Royal Correspondence Monogram",
+    nameFr: "Monogramme de Correspondance Royale",
+    category: "classical",
+    bgHex: "#EFE5CF",
+    inkHex: "#765B37",
+    postmarkText: "EST. 1885",
+    motif: "monogram",
+  },
+  {
+    id: "heirloom_pocketwatch",
+    nameAr: "ساعة جيب الإرث",
+    nameEn: "Heirloom Pocket Watch",
+    nameFr: "Montre de Poche de Famille",
+    category: "occasion",
+    bgHex: "#E9E3D8",
+    inkHex: "#615343",
+    postmarkText: "TIME • 1891",
+    motif: "pocket-watch",
+  },
 ];
 
 export interface WaxSealOption {
@@ -478,10 +985,26 @@ export interface WaxSealOption {
   nameAr: string;
   nameEn: string;
   nameFr: string;
+  category?: "romantic" | "botanical" | "classical";
   colorHex: string;
   highlightHex: string;
   shadowHex: string;
-  symbol: "heart" | "flower" | "star" | "crown" | "infinity" | "crescent";
+  symbol:
+    | "heart"
+    | "flower"
+    | "star"
+    | "crown"
+    | "infinity"
+    | "crescent"
+    | "rose"
+    | "laurel"
+    | "monogram"
+    | "lily"
+    | "fleur-de-lis"
+    | "key"
+    | "dove"
+    | "rosette"
+    | "fern";
 }
 
 export const WAX_SEAL_OPTIONS: WaxSealOption[] = [
@@ -490,6 +1013,7 @@ export const WAX_SEAL_OPTIONS: WaxSealOption[] = [
     nameAr: "ختم عنابي — قلب",
     nameEn: "Burgundy Heart",
     nameFr: "Cire Bordeaux — Cœur",
+    category: "romantic",
     colorHex: "#783B43",
     highlightHex: "#9F5862",
     shadowHex: "#4B1F25",
@@ -500,6 +1024,7 @@ export const WAX_SEAL_OPTIONS: WaxSealOption[] = [
     nameAr: "ختم قرمزي — زهرة",
     nameEn: "Crimson Blossom",
     nameFr: "Cire Carmin — Fleur",
+    category: "botanical",
     colorHex: "#8E343C",
     highlightHex: "#B8555E",
     shadowHex: "#581B21",
@@ -510,6 +1035,7 @@ export const WAX_SEAL_OPTIONS: WaxSealOption[] = [
     nameAr: "ختم ذهبي عتيق — نجمة",
     nameEn: "Antique Gold Star",
     nameFr: "Cire Or Vieilli — Étoile",
+    category: "classical",
     colorHex: "#9D7840",
     highlightHex: "#C5A063",
     shadowHex: "#62471F",
@@ -520,6 +1046,7 @@ export const WAX_SEAL_OPTIONS: WaxSealOption[] = [
     nameAr: "ختم وردي عتيق — قلب",
     nameEn: "Dusty Rose Heart",
     nameFr: "Cire Rose Poudré — Cœur",
+    category: "romantic",
     colorHex: "#A86C70",
     highlightHex: "#C99396",
     shadowHex: "#6F3F42",
@@ -530,6 +1057,7 @@ export const WAX_SEAL_OPTIONS: WaxSealOption[] = [
     nameAr: "ختم زيتوني — زهرة",
     nameEn: "Sage Olive Flora",
     nameFr: "Cire Sauge — Fleur",
+    category: "botanical",
     colorHex: "#4B614D",
     highlightHex: "#718B73",
     shadowHex: "#2D3D2F",
@@ -540,6 +1068,7 @@ export const WAX_SEAL_OPTIONS: WaxSealOption[] = [
     nameAr: "ختم برقوقي — هلال",
     nameEn: "Plum Crescent",
     nameFr: "Cire Prune — Croissant",
+    category: "romantic",
     colorHex: "#573B4E",
     highlightHex: "#7B5B71",
     shadowHex: "#34202E",
@@ -550,6 +1079,7 @@ export const WAX_SEAL_OPTIONS: WaxSealOption[] = [
     nameAr: "ختم بني دافئ — تاج",
     nameEn: "Walnut Crest",
     nameFr: "Cire Noyer — Couronne",
+    category: "classical",
     colorHex: "#6B4C35",
     highlightHex: "#8F6D52",
     shadowHex: "#422D1D",
@@ -560,10 +1090,121 @@ export const WAX_SEAL_OPTIONS: WaxSealOption[] = [
     nameAr: "ختم زمردي — نجمة",
     nameEn: "Deep Forest Star",
     nameFr: "Cire Émeraude — Étoile",
+    category: "botanical",
     colorHex: "#33544D",
     highlightHex: "#557C73",
     shadowHex: "#1D342F",
     symbol: "star",
+  },
+  {
+    id: "deep_red_rose",
+    nameAr: "ختم أحمر عميق — وردة",
+    nameEn: "Deep Red Rose",
+    nameFr: "Cire Rouge Profond — Rose",
+    category: "botanical",
+    colorHex: "#8B2731",
+    highlightHex: "#C45B5D",
+    shadowHex: "#4C171E",
+    symbol: "rose",
+  },
+  {
+    id: "ivory_laurel",
+    nameAr: "ختم عاجي — غار",
+    nameEn: "Ivory Laurel",
+    nameFr: "Cire Ivoire — Laurier",
+    category: "classical",
+    colorHex: "#D9C9A6",
+    highlightHex: "#F4E7C8",
+    shadowHex: "#8B7757",
+    symbol: "laurel",
+  },
+  {
+    id: "midnight_blue_monogram",
+    nameAr: "ختم أزرق ليلي — حرف ملكي",
+    nameEn: "Midnight Blue Monogram",
+    nameFr: "Cire Bleu Nuit — Monogramme",
+    category: "classical",
+    colorHex: "#344B68",
+    highlightHex: "#627E9E",
+    shadowHex: "#1C2C43",
+    symbol: "monogram",
+  },
+  {
+    id: "antique_gold_fleur",
+    nameAr: "ختم ذهبي — زنبقة ملكية",
+    nameEn: "Antique Gold Fleur-de-Lis",
+    nameFr: "Cire Or Ancien — Fleur de Lys",
+    category: "classical",
+    colorHex: "#A17B3C",
+    highlightHex: "#D5B46E",
+    shadowHex: "#64471F",
+    symbol: "fleur-de-lis",
+  },
+  {
+    id: "dusty_pink_rosette",
+    nameAr: "ختم وردي — زخرفة مزهرة",
+    nameEn: "Dusty Pink Rosette",
+    nameFr: "Cire Rose — Rosace",
+    category: "botanical",
+    colorHex: "#B97A82",
+    highlightHex: "#DDA7AC",
+    shadowHex: "#784A52",
+    symbol: "rosette",
+  },
+  {
+    id: "forest_green_fern",
+    nameAr: "ختم أخضر غابي — سرخس",
+    nameEn: "Forest Green Fern",
+    nameFr: "Cire Vert Forêt — Fougère",
+    category: "botanical",
+    colorHex: "#3E5B49",
+    highlightHex: "#6E8A6A",
+    shadowHex: "#20382C",
+    symbol: "fern",
+  },
+  {
+    id: "antique_red_dove",
+    nameAr: "ختم قرمزي — حمامة",
+    nameEn: "Antique Red Dove",
+    nameFr: "Cire Carmin — Colombe",
+    category: "romantic",
+    colorHex: "#783B43",
+    highlightHex: "#AE6267",
+    shadowHex: "#4B1F25",
+    symbol: "dove",
+  },
+  {
+    id: "rose_gold_lily",
+    nameAr: "ختم ذهبي وردي — زنبقة",
+    nameEn: "Rose Gold Lily",
+    nameFr: "Cire Or Rose — Lys",
+    category: "botanical",
+    colorHex: "#A96C62",
+    highlightHex: "#D99A83",
+    shadowHex: "#69423E",
+    symbol: "lily",
+  },
+  {
+    id: "burgundy_rose_pair",
+    nameAr: "ختم عنابي — وردتان",
+    nameEn: "Burgundy Twin Roses",
+    nameFr: "Cire Bordeaux — Deux Roses",
+    category: "botanical",
+    colorHex: "#71333D",
+    highlightHex: "#A85B63",
+    shadowHex: "#431E27",
+    symbol: "rose",
+  },
+  {
+    id: "ivory_heart_cameo",
+    nameAr: "ختم عاجي — قلب محفور",
+    nameEn: "Ivory Cameo Heart",
+    nameFr: "Cire Ivoire — Cœur Gravé",
+    category: "romantic",
+    colorHex: "#D8C7A4",
+    highlightHex: "#F1E4C8",
+    shadowHex: "#887455",
+    symbol: "heart",
   },
 ];
 

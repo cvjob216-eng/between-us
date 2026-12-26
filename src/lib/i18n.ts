@@ -120,6 +120,19 @@ export interface TranslationDict {
     fontCategoryModern: string;
     fontCategoryHandwriting: string;
     fontCategoryLatin: string;
+    selectedDesignLabel: string;
+    designCategories: {
+      all: string;
+      classic: string;
+      romantic: string;
+      botanical: string;
+      victorian: string;
+      minimal: string;
+      postal: string;
+      classical: string;
+      occasion: string;
+      modern: string;
+    };
     fontSize: string;
     inkColor: string;
     fontPreviewHint: string;
@@ -390,6 +403,19 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDict> = {
       fontCategoryModern: "خطوط عربية عصرية",
       fontCategoryHandwriting: "خطوط تحاكي الكتابة اليدوية",
       fontCategoryLatin: "خطوط إنجليزية وفرنسية",
+      selectedDesignLabel: "التصميم المختار:",
+      designCategories: {
+        all: "جميع التصاميم",
+        classic: "كلاسيكي",
+        romantic: "رومانسي",
+        botanical: "نباتي وزهري",
+        victorian: "فيكتوري",
+        minimal: "بسيط",
+        postal: "بريدي عتيق",
+        classical: "كلاسيكي مزخرف",
+        occasion: "مناسبات خاصة",
+        modern: "حديث",
+      },
       fontSize: "حجم الخط",
       inkColor: "لون الحبر",
       fontPreviewHint: "معاينة حيّة بخطك المختار:",
@@ -658,6 +684,19 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDict> = {
       fontCategoryModern: "Arabic Modern",
       fontCategoryHandwriting: "Arabic Handwriting",
       fontCategoryLatin: "English & French Script",
+      selectedDesignLabel: "Selected:",
+      designCategories: {
+        all: "All designs",
+        classic: "Classic",
+        romantic: "Romantic",
+        botanical: "Botanical & Floral",
+        victorian: "Victorian",
+        minimal: "Minimal",
+        postal: "Vintage Postal",
+        classical: "Classical",
+        occasion: "Special Occasions",
+        modern: "Modern",
+      },
       fontSize: "Font Size",
       inkColor: "Ink Color",
       fontPreviewHint: "Live preview with your chosen typeface:",
@@ -926,6 +965,19 @@ export const TRANSLATIONS: Record<AppLanguage, TranslationDict> = {
       fontCategoryModern: "Arabe Moderne",
       fontCategoryHandwriting: "Écriture Manuscrite Arabe",
       fontCategoryLatin: "Calligraphie Française & Anglaise",
+      selectedDesignLabel: "Sélectionné :",
+      designCategories: {
+        all: "Tous les motifs",
+        classic: "Classique",
+        romantic: "Romantique",
+        botanical: "Botanique et floral",
+        victorian: "Victorienne",
+        minimal: "Minimaliste",
+        postal: "Courrier vintage",
+        classical: "Classique orné",
+        occasion: "Occasions spéciales",
+        modern: "Moderne",
+      },
       fontSize: "Taille",
       inkColor: "Couleur d'encre",
       fontPreviewHint: "Aperçu en direct :",

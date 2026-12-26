@@ -3,8 +3,13 @@
 import { useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { Download } from "lucide-react";
-import { StampSvg, WaxSealSvg } from "@/components/StationeryArt";
-import { getEnvelopeById, getPaperById } from "@/lib/catalog";
+import {
+  EnvelopeDieline,
+  PaperSheet,
+  StampSvg,
+  WaxSealSvg,
+} from "@/components/StationeryArt";
+import { getPaperById } from "@/lib/catalog";
 import type { AppLanguage, TranslationDict } from "@/lib/i18n";
 import { formatDateTime } from "@/lib/i18n";
 
@@ -92,7 +97,6 @@ function PrintableLetterPages({
   fontFamily: string;
 }) {
   const paper = getPaperById(letter.paperDesign);
-  const envelope = getEnvelopeById(letter.envelopeDesign);
 
   return (
     <div className="real-letter-print">
@@ -100,109 +104,16 @@ function PrintableLetterPages({
         className="pdf-envelope-page"
         aria-label={t.opening.envelopeDieline}
       >
-        <svg
-          className="pdf-envelope-art"
-          viewBox="0 0 210 297"
-          role="img"
-          aria-label={t.opening.envelopeDieline}
-        >
-          <rect width="210" height="297" fill="#fffdf8" />
-          <path
-            d="M105 20 185 82 205 95 205 174 185 187 105 274 25 187 5 174 5 95 25 82Z"
-            fill={envelope.paperHex}
-            stroke={envelope.trimHex}
-            strokeWidth="0.7"
-          />
-          <path
-            d="M25 82 105 140 185 82 105 20Z"
-            fill={envelope.flapHex}
-            opacity="0.92"
-          />
-          <path
-            d="M25 187 105 130 185 187 105 274Z"
-            fill={envelope.innerHex}
-            opacity="0.68"
-          />
-          <path
-            d="M25 82H185M25 187H185M25 82V187M185 82V187"
-            fill="none"
-            stroke={envelope.trimHex}
-            strokeWidth="0.5"
-            strokeDasharray="2 1.5"
-          />
-          <rect
-            x="38"
-            y="101"
-            width="134"
-            height="69"
-            rx="2"
-            fill="none"
-            stroke={envelope.trimHex}
-            strokeOpacity="0.28"
-            strokeWidth="0.5"
-          />
-          <text
-            x="105"
-            y="126"
-            textAnchor="middle"
-            direction={letter.direction}
-            unicodeBidi="plaintext"
-            fill="#35271F"
-            fontFamily="var(--font-amiri), var(--font-cormorant), serif"
-            fontSize="7"
-          >
-            {letter.recipientLabel || letter.receiverName}
-          </text>
-          {letter.symbolicAddress && (
-            <text
-              x="105"
-              y="135"
-              textAnchor="middle"
-              direction={letter.direction}
-              unicodeBidi="plaintext"
-              fill="#795C43"
-              fontFamily="var(--font-cormorant), serif"
-              fontSize="3.8"
-            >
-              {letter.symbolicAddress}
-            </text>
-          )}
-          {letter.envelopeNote && (
-            <text
-              x="105"
-              y="144"
-              textAnchor="middle"
-              direction={letter.direction}
-              unicodeBidi="plaintext"
-              fill="#783B43"
-              fontFamily="var(--font-amiri), serif"
-              fontSize="3.8"
-            >
-              {letter.envelopeNote}
-            </text>
-          )}
-          <text
-            x="105"
-            y="162"
-            textAnchor="middle"
-            fill={envelope.trimHex}
-            fontFamily="var(--font-cormorant), serif"
-            fontSize="3.5"
-            letterSpacing="1.2"
-          >
-            {letter.senderName}
-          </text>
-          <text
-            x="105"
-            y="288"
-            textAnchor="middle"
-            fill="#795C43"
-            fontFamily="var(--font-cormorant), serif"
-            fontSize="3.2"
-          >
-            {t.opening.pdfCutLine} — {t.opening.pdfFoldLine}
-          </text>
-        </svg>
+        <EnvelopeDieline
+          envelopeId={letter.envelopeDesign}
+          recipientLabel={letter.recipientLabel || letter.receiverName}
+          senderName={letter.senderName}
+          symbolicAddress={letter.symbolicAddress}
+          envelopeNote={letter.envelopeNote}
+          direction={letter.direction}
+          cutLabel={t.opening.pdfCutLine}
+          foldLabel={t.opening.pdfFoldLine}
+        />
         <div
           className="pdf-dieline-stamp"
           style={{
@@ -227,12 +138,9 @@ function PrintableLetterPages({
         </div>
       </section>
 
-      <article
+      <PaperSheet
+        paperId={letter.paperDesign}
         className={`pdf-letter-sheet pdf-paper-${paper.pattern}`}
-        style={{
-          backgroundColor: paper.bgHex,
-          borderColor: paper.borderHex,
-        }}
       >
         <header className="pdf-letter-meta">
           <div
@@ -290,7 +198,7 @@ function PrintableLetterPages({
             />
           </figure>
         )}
-      </article>
+      </PaperSheet>
     </div>
   );
 }
